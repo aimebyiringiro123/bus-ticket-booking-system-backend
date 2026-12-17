@@ -39,7 +39,7 @@ Route, Bus, Driver, Passenger, Booking, Luggage, and the enum `BookingStatus` (R
 
 4. **Configure** `src/main/resources/application.properties` with your own database name, username and password:
    ```properties
-   server.port=8003
+   server.port=9000
    spring.datasource.url=jdbc:postgresql://localhost:5432/bus_ticket_booking_system
    spring.datasource.username=<your-username>
    spring.datasource.password=<your-password>
