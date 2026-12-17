@@ -92,6 +92,9 @@ public class BookingController {
         if (message.equals("The booking with that id does not exist")) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(message);
         }
+        if (message.equals("That booking has luggage items, delete them first")) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(message);
+        }
         return ResponseEntity.ok(message);
     }
     @DeleteMapping ("/deleteAll")

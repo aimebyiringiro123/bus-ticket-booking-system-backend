@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 import rw.auca.bus_ticket_booking_system.model.Booking;
 import rw.auca.bus_ticket_booking_system.model.BookingStatus;
 import rw.auca.bus_ticket_booking_system.repository.BookingRepository;
+import rw.auca.bus_ticket_booking_system.repository.LuggageRepository;
 
 
 
@@ -19,9 +20,11 @@ import rw.auca.bus_ticket_booking_system.repository.BookingRepository;
 public class BookingService {
 
     private final BookingRepository bookingRepo;
+    private final LuggageRepository luggageRepo;
 
-    public BookingService(BookingRepository bookingRepo) {
+    public BookingService(BookingRepository bookingRepo, LuggageRepository luggageRepo) {
         this.bookingRepo = bookingRepo;
+        this.luggageRepo = luggageRepo;
     }
 
 
@@ -88,12 +91,14 @@ public class BookingService {
 
     
     public String deleteBookingById(UUID id){
-        if(bookingRepo.existsById(id)){
-            bookingRepo.deleteById(id);
-            return "Booking deleted successfully";
-        } else {
-            return "Booking not found";
-        } 
+        if(!bookingRepo.existsById(id)){
+            return "The booking with that id does not exist";
+        }
+        if(luggageRepo.existsByBookingId(id)){
+            return "That booking has luggage items, delete them first";
+        }
+        bookingRepo.deleteById(id);
+        return "Booking deleted successfully";
     }
     public String deleteAllBookings(){
         bookingRepo.deleteAll();

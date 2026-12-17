@@ -94,7 +94,7 @@ public class RouteController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No routes without drivers found");
         }
         return ResponseEntity.ok(routesWithoutDrivers);
-    }
+    }    
     
 
 

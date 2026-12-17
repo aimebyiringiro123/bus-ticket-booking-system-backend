@@ -65,7 +65,7 @@ public class DriverController {
     @PutMapping("/update/{id}")
     public ResponseEntity<String> updateDriver(@PathVariable UUID id, @RequestBody Driver driver){
         String message = driverService.updateDriver(id, driver);
-        if(message.equals("driver updated successfully")){
+        if(message.equals("Driver updated successfully")){
             return ResponseEntity.ok(message);
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(message);
